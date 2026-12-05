@@ -71,3 +71,26 @@
   .grid { grid-template-columns: minmax(0, 1fr); }
   .autopilot { margin-left: 0; }
 }
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 14px;
+}
+
+.tabs button {
+  padding: 8px 11px;
+  background: #141a29;
+  border: 1px solid #475569;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.tabs button:hover { border-color: #b47a2c; }
+.content > .card { margin-top: 14px; }
+.grid > .card { margin-top: 0; align-self: stretch; }
+.options { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); gap: 8px; margin: 12px 0; }
+.options > div { background: #0d1017; border: 1px solid #344156; border-radius: 10px; padding: 10px; }
+.options h4 { margin: 0; color: #fbbf24; }
+.options p { margin: 6px 0 0; color: #b7c1d0; font-size: 13px; }

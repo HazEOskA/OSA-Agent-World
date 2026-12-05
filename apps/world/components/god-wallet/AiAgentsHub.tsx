@@ -22,12 +22,20 @@ const messages: Record<Blocker["blocker"], string> = {
 };
 
 const agents = [
-  ["👑", "God Sovereign AI Director", "OMEGA-ORCHESTRATOR"],
-  ["⚡", "Arbitrage Sentinel Bot", "FLASH-SPREAD-V3"],
-  ["🛡️", "MEV Shield & Frontrun Guard", "AEGIS-MEMPOOL"],
-  ["🌱", "Auto-Yield & Restaking Maximizer", "DEFI-COMPOUNDER"],
-  ["🎯", "Pool Sniper & Honeypot Hunter", "NEXUS-SNIPER"],
-  ["🐋", "Smart Money & Whale Mirror Bot", "ORCA-TRACKER"]
+  ["👑", "God Sovereign AI Director", "OMEGA-ORCHESTRATOR", "Koordynacja agentów, alokacja i ryzyko portfela"],
+  ["⚡", "Arbitrage Sentinel Bot", "FLASH-SPREAD-V3", "Porównywanie cen na DEX-ach i ocena spreadu po kosztach"],
+  ["🛡️", "MEV Shield & Frontrun Guard", "AEGIS-MEMPOOL", "Ochrona przed MEV oraz przegląd ryzyka uprawnień"],
+  ["🌱", "Auto-Yield & Restaking Maximizer", "DEFI-COMPOUNDER", "Porównywanie rentowności stakingu i skarbców"],
+  ["🎯", "Pool Sniper & Honeypot Hunter", "NEXUS-SNIPER", "Ocena płynności nowych pul i ryzyka honeypotów"],
+  ["🐋", "Smart Money & Whale Mirror Bot", "ORCA-TRACKER", "Śledzenie transakcji obserwowanych portfeli"]
+] as const;
+
+const sections = [
+  ["analysis", "Rynek i analiza"],
+  ["recommendations", "Rekomendacje Master AI"],
+  ["fleet", "Flota i kokpit"],
+  ["arbitrage", "Skaner arbitrażu"],
+  ["whales", "Smart Money"]
 ] as const;
 
 const changeFormat = new Intl.NumberFormat("pl-PL", { style: "percent", maximumFractionDigits: 2, signDisplay: "exceptZero" });
@@ -37,6 +45,7 @@ export function AiAgentsHub({ onBack }: { onBack: () => void }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [market, setMarket] = useState<Market>({ status: "loading" });
   const [selected, setSelected] = useState(0);
+  const activeAgent = agents[selected] ?? agents[0];
   const [busy, setBusy] = useState(false);
   const [result, setResult] = useState<Blocker | null>(null);
 
@@ -112,9 +121,16 @@ export function AiAgentsHub({ onBack }: { onBack: () => void }) {
           </div>
         </header>
 
-        <div className={styles.grid}>
-          <div>
-            <section className={styles.card} aria-labelledby="market-title">
+        <nav className={styles.tabs} aria-label="Sekcje Centrum Agentów">
+          {sections.map(([key, label]) => (
+            <button type="button" key={key} onClick={() =>
+              dialog.current?.querySelector(`#god-wallet-${key}`)?.scrollIntoView({ block: "start" })
+            }>{label}</button>
+          ))}
+        </nav>
+
+        <div className={styles.grid} id="god-wallet-analysis">
+          <section className={styles.card} aria-labelledby="market-title">
               <p className={styles.label}>Kraken Spot</p>
               <h3 id="market-title">BTC/EUR</h3>
               <div role="status">
@@ -152,10 +168,21 @@ export function AiAgentsHub({ onBack }: { onBack: () => void }) {
                 </dl>
               )}
             </section>
-          </div>
+        </div>
 
+        <section className={styles.card} id="god-wallet-recommendations" aria-labelledby="recommendations-title">
+          <h3 id="recommendations-title">Rekomendacje Master AI</h3>
+          <div className={styles.options}>
+            <div><h4>Optymalizacja portfela</h4><p>Alokacja i rebalansowanie</p></div>
+            <div><h4>Pasywny przychód</h4><p>Staking i skarbce</p></div>
+            <div><h4>Tarcza bezpieczeństwa</h4><p>Przegląd uprawnień tokenów</p></div>
+          </div>
+          <p className={styles.muted}>Brak rekomendacji. Wymagane są zweryfikowane dane portfela i połączenie z agentem.</p>
+        </section>
+
+        <div className={styles.grid} id="god-wallet-fleet">
           <section className={styles.card} aria-labelledby="agents-title">
-            <h3 id="agents-title">Katalog agentów</h3>
+            <h3 id="agents-title">Flota agentów i botów</h3>
             <ul className={styles.agents}>
               {agents.map(([icon, name, code], index) => (
                 <li key={code}>
@@ -167,10 +194,38 @@ export function AiAgentsHub({ onBack }: { onBack: () => void }) {
                 </li>
               ))}
             </ul>
-            <p className={styles.meta}><code>{agents[selected]?.[2]}</code></p>
-            <p className={styles.muted}>Saldo, zysk, win rate i liczba zleceń są niezweryfikowane.</p>
+          </section>
+          <section className={styles.card} aria-labelledby="cockpit-title">
+            <p className={styles.label}>Kokpit agenta</p>
+            <h3 id="cockpit-title">{activeAgent[0]} {activeAgent[1]}</h3>
+            <p className={styles.meta}><code>{activeAgent[2]}</code></p>
+            <p>{activeAgent[3]}</p>
+            <dl className={styles.trace}>
+              <dt>Połączenie</dt><dd>Niepodłączony</dd>
+              <dt>Saldo i zysk</dt><dd>Niezweryfikowane</dd>
+              <dt>Win rate i zlecenia</dt><dd>Niezweryfikowane</dd>
+            </dl>
+            <h4>Parametry i profil ryzyka</h4>
+            <p className={styles.muted}>Limity, stop loss, take profit i poślizg wymagają konfiguracji podłączonego agenta.</p>
+            <h4>Dziennik zdarzeń</h4>
+            <p className={styles.muted}>Brak zdarzeń z wykonania agenta.</p>
           </section>
         </div>
+
+        <section className={styles.card} id="god-wallet-arbitrage" aria-labelledby="arbitrage-title">
+          <h3 id="arbitrage-title">Skaner arbitrażu Cross-DEX i Flash-Loan</h3>
+          <dl className={styles.trace}>
+            <dt>Para</dt><dd>BTC/EUR</dd>
+            <dt>Źródło spot</dt><dd>Kraken</dd>
+            <dt>Spread między DEX-ami</dt><dd>Brak danych</dd>
+          </dl>
+          <p className={styles.muted}>Skaner wymaga co najmniej dwóch zweryfikowanych źródeł cen DEX. Akcja Flash-Loan jest wyłączona.</p>
+        </section>
+
+        <section className={styles.card} id="god-wallet-whales" aria-labelledby="whale-title">
+          <h3 id="whale-title">Sygnały Smart Money i ruchy wielorybów</h3>
+          <p className={styles.muted}>Brak podłączonego źródła transakcji obserwowanych portfeli. Kopiowanie transakcji jest wyłączone.</p>
+        </section>
       </div>
     </dialog>
   );
