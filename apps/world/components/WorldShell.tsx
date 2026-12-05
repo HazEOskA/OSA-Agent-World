@@ -2,6 +2,7 @@
 
 import type { OsaIdentity } from "@osa/wallet-core";
 import { useCallback, useReducer, useState } from "react";
+import { AiAgentsHub } from "./god-wallet/AiAgentsHub";
 import { AgentDistrict } from "./AgentDistrict";
 import { BridgeTower } from "./BridgeTower";
 import { ChainExplorer } from "./ChainExplorer";
@@ -34,6 +35,7 @@ function nextEventId(): string {
 }
 
 export function WorldShell() {
+  const [walletOpen, setWalletOpen] = useState(false);
   const [entered, setEntered] = useState(false);
   const [identityOpen, setIdentityOpen] = useState(true);
   const [identity, setIdentity] = useState<OsaIdentity | null>(null);
@@ -102,7 +104,8 @@ export function WorldShell() {
       <div className="teleport-flash" aria-hidden="true" />
       <div className="chain-pulse" aria-hidden="true" />
 
-      <ProtocolOverlay activeDistrict={state.activeDistrict} event={state.lastEvent} onTeleport={teleport} onIdentity={() => setIdentityOpen(true)} />
+      <ProtocolOverlay activeDistrict={state.activeDistrict} event={state.lastEvent} onTeleport={teleport} onIdentity={() => setIdentityOpen(true)}
+        onGodWallet={() => setWalletOpen(true)} />
 
       <IdentityGate
         open={identityOpen}
@@ -118,6 +121,7 @@ export function WorldShell() {
       <ChainExplorer active={!identityOpen && state.activeDistrict === "chain"} onWorldEvent={ingestWorldEvent} />
       <NodeGrid active={!identityOpen && state.activeDistrict === "nodes"} onWorldEvent={ingestWorldEvent} />
       <MarketZone active={!identityOpen && state.activeDistrict === "market"} onWorldEvent={ingestWorldEvent} />
+      {walletOpen && <AiAgentsHub onBack={() => setWalletOpen(false)} />}
       <ReleasePanel active={!identityOpen && state.activeDistrict === "nexus"} onWorldEvent={ingestWorldEvent} />
     </main>
   );

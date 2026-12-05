@@ -6,12 +6,14 @@ export function ProtocolOverlay({
   activeDistrict,
   event,
   onTeleport,
-  onIdentity
+  onIdentity,
+  onGodWallet
 }: {
   activeDistrict: DistrictId;
   event: WorldEvent;
   onTeleport: (district: DistrictId) => void;
   onIdentity: () => void;
+  onGodWallet: () => void;
 }) {
   const active = districtById(activeDistrict);
 
@@ -66,6 +68,10 @@ export function ProtocolOverlay({
       </div>
 
       <nav className="portal-nav" aria-label="Teleport to district">
+        <button type="button" className="portal-link" onClick={onGodWallet}>
+          <span>God Wallet →</span>
+          <strong>Agenci i Boty AI</strong>
+        </button>
         {districts.map((district) => (
           <button
             type="button"
