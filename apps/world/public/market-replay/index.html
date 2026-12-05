@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="pl">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OSA World · Market Replay</title>
+<style>
+:root{color-scheme:dark;font:16px/1.5 system-ui;background:#0d1018;color:#f6f2e7}
+*{box-sizing:border-box}main{max-width:980px;margin:auto;padding:40px 18px 56px}
+header{margin-bottom:24px}h1{font-size:clamp(2rem,7vw,3.8rem);line-height:1;margin:8px 0 14px}
+h2{font-size:1.15rem;margin:0 0 8px}p{margin:8px 0;color:#d0d6df}
+.kicker,strong,dt{color:#ffd76b}.panel,article{background:#171d29;border:1px solid #3c465e;border-radius:12px;padding:18px}
+.cols,.controls{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0}.cols article{flex:1 1 270px;min-width:0}
+button,a{color:#ffdc7f}button{font:inherit;background:#253149;border:1px solid #6880ae;border-radius:8px;padding:10px 14px;cursor:pointer}
+button:disabled{opacity:.55;cursor:default}button:focus-visible,a:focus-visible{outline:2px solid #ffdc7f;outline-offset:3px}
+#all{background:#ffcf61;color:#171000;border-color:#ffcf61;font-weight:700}
+dl{display:grid;grid-template-columns:1fr auto;gap:4px 10px;margin:14px 0}dd{margin:0;text-align:right}.mono,code{overflow-wrap:anywhere;font-family:ui-monospace,monospace}
+#info{min-height:1.5rem}.blocked{color:#ffa3a8}svg{display:block;width:100%;height:auto}.pill{display:inline-block;margin:2px 6px 2px 0;padding:2px 8px;border:1px solid #68552d;border-radius:7px}
+</style>
+<main lang="pl">
+<header><p class="kicker">OSA AGENT WORLD / LABORATORIUM RYNKU</p><h1>Market Replay</h1>
+<p><strong class="pill">REALNE DANE · MIGAWKA</strong><strong class="pill">ZLECENIA · SYMULOWANE</strong></p>
+<p>BTC/EUR z publicznego API Kraken. Dwie reguły testowe na tych samych zamkniętych świecach. To nie jest sygnał inwestycyjny.</p>
+</header>
+<section class="panel" aria-label="Odtwarzanie rynku">
+<h2 id="position">Ładowanie migawki</h2><p id="info" role="status">Brak połączenia handlowego. Żadnych prawdziwych środków.</p>
+<div class="controls"><button id="step" disabled>Kolejna minuta</button><button id="all" disabled>Odtwórz całość</button><button id="reset" disabled>Od początku</button><button id="export" disabled>Pobierz dowód JSON</button></div>
+<svg viewBox="0 0 900 145" role="img" aria-label="Wykres cen zamknięcia odtworzonych świec"><polyline id="chart" fill="none" stroke="#57ebd5" stroke-width="3" vector-effect="non-scaling-stroke" /></svg>
+</section>
+<section class="cols" id="results" aria-label="Wyniki symulacji"></section>
+<section class="panel"><h2>Jak czytać wynik</h2>
+<p>Reguła widzi tylko zamknięte świece. Propozycję rozlicza otwarcie kolejnej minuty; luka blokuje odtwarzanie. Brak kolejnej świecy oznacza brak realizacji. Wynik otwartej pozycji to wycena na ostatnim zamknięciu, nie gotówka ani zysk gwarantowany.</p>
+<p>Środki fikcyjne: 10 000 EUR na regułę. Model kosztów: prowizja 0,40%, spread 0,10% (połowa na stronę), poślizg 0,05% na wykonanie. To parametry testu, nie stawki giełdy ani rzeczywista płynność.</p>
+<p id="source" class="mono"></p>
+</section>
+</main>
+<script type="module" src="./ui.mjs"></script>
+</html>

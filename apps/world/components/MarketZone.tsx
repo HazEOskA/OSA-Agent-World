@@ -56,6 +56,8 @@ export function MarketZone({
         <strong>SIMULATED ECONOMY</strong>
       </div>
 
+      <a className="market-truth" href="/market-replay/index.html">BTC/EUR · Market Replay ↗ (simulation)</a>
+
       {!data ? <div className="market-loading">{error ?? "DISCOVERING SERVICES..."}</div> : (
         <>
           <div className="market-truth">{data.truth}</div>
